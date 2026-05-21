@@ -87,6 +87,8 @@ curl -X POST http://localhost:8000/demo/run/suspicious_powershell
 
 The Streamlit console shows the case queue, analyst summary, MITRE mappings, generated queries, playbook trace, audit trail, and redacted cloud preview.
 
+![Atlas MDR demo flow](docs/assets/atlas-demo.gif)
+
 ![Atlas MDR case triage](docs/assets/atlas-triage.png)
 
 ![Atlas MDR cloud preview](docs/assets/atlas-cloud-preview.png)

@@ -60,6 +60,15 @@ def display_status(value: str | None) -> str:
     }.get((value or "").lower(), value or "n/a")
 
 
+def display_severity(value: str | None) -> str:
+    return {
+        "critical": "Critical",
+        "high": "High",
+        "medium": "Med",
+        "low": "Low",
+    }.get((value or "").lower(), value or "n/a")
+
+
 def badge(text: str, value: str | None = None) -> None:
     label = value or text
     st.markdown(
@@ -203,7 +212,7 @@ with right:
         st.subheader(case["title"])
         summary_cols = st.columns(5)
         kpi(summary_cols[0], "Status", display_status(case["status"]))
-        kpi(summary_cols[1], "Severity", case["severity"].title())
+        kpi(summary_cols[1], "Severity", display_severity(case["severity"]))
         kpi(summary_cols[2], "Confidence", (case.get("confidence") or "n/a").title())
         kpi(summary_cols[3], "MITRE", len(case.get("mitre_techniques", [])))
         kpi(summary_cols[4], "Audit Events", len(audit))
