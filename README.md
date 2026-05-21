@@ -1,5 +1,10 @@
 # Atlas MDR Automation Lab
 
+[![CI](https://github.com/johnautomates117/atlas-mdr-automation-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/johnautomates117/atlas-mdr-automation-lab/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Local-first](https://img.shields.io/badge/cloud-disabled_by_default-2ea44f)
+![Safe simulation](https://img.shields.io/badge/no_live_remediation-safe-blue)
+
 Atlas MDR Automation Lab is a local-first AI-assisted SOAR workflow and security automation platform for portfolio and interview use.
 
 It simulates an MDR workflow with mock EDR and identity alerts:
@@ -13,6 +18,17 @@ It simulates an MDR workflow with mock EDR and identity alerts:
 7. Every decision and tool call is written to a SQLite audit log.
 
 This project does not use real CrowdStrike APIs, real credentials, live remediation, malware detonation, or endpoint isolation.
+
+## Role Alignment
+
+This project is built to demonstrate practical MDR/SOC automation engineering:
+
+- Event-driven REST ingestion through FastAPI.
+- SOAR-style YAML playbook selection and ordered step execution.
+- Modular Python tool registry for enrichment, MITRE mapping, SIEM queries, AI summaries, redaction, and audit logging.
+- PowerShell-to-API demo script for webhook-style alert submission.
+- Local-first AI workflow with redacted cloud preview and human approval gates.
+- Workflow validation through pytest and GitHub Actions CI.
 
 ## Why This Exists
 

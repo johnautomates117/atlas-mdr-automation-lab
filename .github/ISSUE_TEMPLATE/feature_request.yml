@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest a new mock workflow, tool, playbook, or validation improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep requests scoped to safe local simulation. Atlas should not perform real remediation or require real CrowdStrike credentials.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or workflow
+      description: What MDR/SOC automation scenario should this support?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed implementation
+      description: Describe the playbook, tool, UI change, or test coverage you expect.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - API
+        - Playbook engine
+        - Tools
+        - Privacy/redaction
+        - Streamlit UI
+        - Tests/CI
+        - Documentation
+    validations:
+      required: true
+

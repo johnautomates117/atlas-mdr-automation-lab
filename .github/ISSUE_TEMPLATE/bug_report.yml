@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible issue in the local Atlas MDR lab.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue. Do not include secrets, real endpoint data, or real customer/security incident data.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What broke?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: List the exact commands, sample alert, or UI path.
+      placeholder: |
+        1. Run ./scripts/run_api.sh
+        2. POST sample_alerts/suspicious_powershell.json
+        3. Open the case in Streamlit
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: macOS 15, Python 3.12, Docker Desktop 4.x
+
