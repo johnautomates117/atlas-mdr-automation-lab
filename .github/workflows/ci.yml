@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   pytest:
     name: Python ${{ matrix.python-version }}
@@ -39,4 +42,3 @@ jobs:
           ATLAS_DB_PATH: ./data/ci-atlas.db
           ATLAS_PLAYBOOKS_PATH: ./playbooks
         run: python -m pytest
-
