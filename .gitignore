@@ -4,6 +4,7 @@ __pycache__/
 .playwright-cli/
 .ruff_cache/
 *.pyc
+*.egg-info/
 *.sqlite
 *.db
 data/
