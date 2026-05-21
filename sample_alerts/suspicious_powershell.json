@@ -1,0 +1,16 @@
+{
+  "source": "mock_edr",
+  "alert": {
+    "alert_id": "A-1001",
+    "source": "mock_edr",
+    "severity": "medium",
+    "hostname": "WIN-LAPTOP-22",
+    "username": "alice",
+    "process_name": "powershell.exe",
+    "command_line": "powershell.exe -NoP -W Hidden -enc SQBFAFgA...",
+    "parent_process": "winword.exe",
+    "remote_ip": "203.0.113.24",
+    "timestamp": "2026-05-21T18:10:00Z"
+  }
+}
+

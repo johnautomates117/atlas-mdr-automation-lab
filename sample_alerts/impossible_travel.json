@@ -1,0 +1,16 @@
+{
+  "source": "mock_identity",
+  "alert": {
+    "alert_id": "A-1002",
+    "source": "mock_identity",
+    "severity": "high",
+    "username": "bob",
+    "event_type": "login",
+    "previous_country": "GB",
+    "current_country": "RU",
+    "time_between_logins_minutes": 8,
+    "mfa_result": "not_present",
+    "timestamp": "2026-05-21T18:30:00Z"
+  }
+}
+

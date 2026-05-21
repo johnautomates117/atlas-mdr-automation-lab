@@ -1,0 +1,9 @@
+{
+  "source": "mock_edr",
+  "alert": {
+    "severity": "",
+    "timestamp": "not-a-real-timestamp",
+    "command_line": 12345
+  }
+}
+

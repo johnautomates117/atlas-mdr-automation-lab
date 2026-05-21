@@ -1,0 +1,35 @@
+services:
+  atlas-api:
+    build: .
+    command: uvicorn services.api.main:app --host 0.0.0.0 --port 8000
+    environment:
+      ATLAS_DB_PATH: /data/atlas.db
+      ATLAS_PLAYBOOKS_PATH: /app/playbooks
+      ATLAS_CLOUD_ENABLED: "false"
+    ports:
+      - "8000:8000"
+    volumes:
+      - atlas-sqlite:/data
+
+  atlas-web:
+    build: .
+    command: streamlit run apps/web/streamlit_app.py --server.address 0.0.0.0 --server.port 8501
+    environment:
+      ATLAS_API_BASE_URL: http://atlas-api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - atlas-api
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - atlas-ollama:/root/.ollama
+
+volumes:
+  atlas-sqlite:
+  atlas-ollama:
+

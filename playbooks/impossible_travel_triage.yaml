@@ -1,0 +1,24 @@
+id: impossible_travel_triage
+name: Impossible Travel and Valid Account Abuse Triage
+version: "0.1"
+trigger:
+  all:
+    - field: event_type
+      equals: login
+    - field: previous_country
+      exists: true
+    - field: current_country
+      exists: true
+steps:
+  - id: extract_indicators
+    tool: indicator.extract
+  - id: map_mitre
+    tool: mitre.map
+  - id: generate_siem_queries
+    tool: siem.generate_queries
+  - id: ai_local_triage
+    tool: ai.local_triage_summary
+  - id: cloud_preview
+    tool: ai.cloud_preview
+    requires_confirmation: true
+
